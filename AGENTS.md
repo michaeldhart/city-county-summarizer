@@ -452,6 +452,10 @@ src/ccs/
 
 ## What's NOT built
 
+- **No proper-noun check** (wanted, future feature). Names reach dispatches as
+  YouTube captions heard them: issues 11 and 12 ran "Mihan" for Meehan
+  Elementary. The idea is to check proper nouns against a known list of people
+  and places. `website/about/` already spells many of them correctly.
 - No test suite. Smoke tests are ad-hoc Python scripts against real endpoints.
 - No retry / backoff on HTTP failures — a transient 500 will crash the run.
   Fine for now (personal use, low-frequency).
