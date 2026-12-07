@@ -26,7 +26,7 @@ HTTP_HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
-CLAUDE_MODEL = "claude-sonnet-4-5"
+CLAUDE_MODEL = "claude-sonnet-5-5"
 
 # Front-page assembly. The window and the count are the two knobs that decide how
 # much goes into Claude and how much fits on the page; widen or narrow either
