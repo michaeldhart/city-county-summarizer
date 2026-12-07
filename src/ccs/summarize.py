@@ -10,6 +10,7 @@ from . import diligent, manifest, pdftext, resources, youtube
 from .config import (
     CLAUDE_MODEL,
     response_text,
+    NO_THINKING,
     MEETINGS_DIR,
     REPO_ROOT,
     Body,
@@ -344,6 +345,7 @@ def _call_claude(prompt: str) -> str:
     resp = client.messages.create(
         model=CLAUDE_MODEL,
         max_tokens=4000,
+        thinking=NO_THINKING,
         messages=[{"role": "user", "content": prompt}],
     )
     return response_text(resp)

@@ -27,6 +27,9 @@ HTTP_HEADERS = {
 }
 
 CLAUDE_MODEL = "claude-sonnet-5-5"
+# Sonnet 5.5 thinks by default and bills it against max_tokens, which every call
+# here sizes for the answer alone. "disabled" is rejected on this model.
+NO_THINKING = {"type": "between_tools"}
 
 
 def response_text(message) -> str:

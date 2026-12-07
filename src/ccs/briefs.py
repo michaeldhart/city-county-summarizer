@@ -25,6 +25,7 @@ from .config import (
     BRIEF_MAX_PER_MEETING,
     CLAUDE_MODEL,
     response_text,
+    NO_THINKING,
     MEETINGS_DIR,
     REPO_ROOT,
     jurisdiction_for,
@@ -302,6 +303,7 @@ def _call_claude(prompt: str) -> str:
     resp = client.messages.create(
         model=CLAUDE_MODEL,
         max_tokens=1500,
+        thinking=NO_THINKING,
         messages=[{"role": "user", "content": prompt}],
     )
     return response_text(resp)

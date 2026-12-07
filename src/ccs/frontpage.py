@@ -29,6 +29,7 @@ from . import briefs, manifest, sitegen
 from .config import (
     CLAUDE_MODEL,
     response_text,
+    NO_THINKING,
     DOCS_DIR,
     FRONT_PAGE_BRIEFS,
     FRONT_PAGE_VOLUME,
@@ -381,6 +382,7 @@ Return ONLY a JSON array of every id above, in your chosen order. No prose.
     resp = client.messages.create(
         model=CLAUDE_MODEL,
         max_tokens=2000,
+        thinking=NO_THINKING,
         messages=[{"role": "user", "content": prompt}],
     )
     text = response_text(resp).strip()

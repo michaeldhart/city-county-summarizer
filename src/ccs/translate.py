@@ -23,7 +23,7 @@ from pathlib import Path
 import anthropic
 import yaml
 
-from .config import CLAUDE_MODEL, DOCS_DIR, REPO_ROOT, load_env, response_text
+from .config import CLAUDE_MODEL, DOCS_DIR, REPO_ROOT, load_env, response_text, NO_THINKING
 
 WEBSITE_DIR = REPO_ROOT / "website"
 MEETINGS_DIR = WEBSITE_DIR / "_meetings"
@@ -350,7 +350,7 @@ def run_batch(srcs: list, batch_id: str | None = None, log=print) -> tuple:
     if batch_id is None:
         batch = client.messages.batches.create(requests=[
             {"custom_id": cid, "params": {
-                "model": CLAUDE_MODEL, "max_tokens": MAX_TOKENS,
+                "model": CLAUDE_MODEL, "max_tokens": MAX_TOKENS, "thinking": NO_THINKING,
                 "messages": [{"role": "user", "content": build_prompt(s)}]}}
             for cid, s in by_id.items()])
         batch_id = batch.id
@@ -541,6 +541,7 @@ def _call_claude(prompt: str) -> str:
     resp = client.messages.create(
         model=CLAUDE_MODEL,
         max_tokens=MAX_TOKENS,
+        thinking=NO_THINKING,
         messages=[{"role": "user", "content": prompt}],
     )
     if resp.stop_reason == "max_tokens":

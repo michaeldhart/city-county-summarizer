@@ -25,6 +25,7 @@ from .config import (
     BODIES_BY_ID,
     CLAUDE_MODEL,
     response_text,
+    NO_THINKING,
     DOCS_DIR,
     HTTP_HEADERS,
     JURISDICTIONS_BY_ID,
@@ -500,6 +501,7 @@ def _call_claude(prompt: str) -> str:
     resp = client.messages.create(
         model=CLAUDE_MODEL,
         max_tokens=6000,
+        thinking=NO_THINKING,
         messages=[{"role": "user", "content": prompt}],
     )
     print(f"  usage: input={resp.usage.input_tokens} output={resp.usage.output_tokens}")
