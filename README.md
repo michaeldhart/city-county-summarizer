@@ -45,7 +45,7 @@ as unreviewed. See [The Spanish edition](#the-spanish-edition).
 
 Materials come from two Diligent Community portals (the county's and the school
 district's), four WordPress sites, and YouTube auto-captions where a meeting is
-streamed. Scanned PDFs are OCR'd. Dispatches are written by Claude Sonnet 4.5,
+streamed. Scanned PDFs are OCR'd. Dispatches are written by Claude Sonnet 5.5,
 and every one of them carries a byline saying so.
 
 ## Prerequisites
@@ -441,7 +441,9 @@ the site — only Claude's summary is.
   for a Diligent tenant, or `PdfIndexSource(lister)` for a site that posts
   agenda/minutes PDFs.
 - To try a different summarization model: change `CLAUDE_MODEL` in
-  [`src/ccs/config.py`](src/ccs/config.py).
+  [`src/ccs/config.py`](src/ccs/config.py). Models are retired on a schedule —
+  `claude-sonnet-4-5` went on 2026-11-30 and took down the Dec 7 run — so a
+  404 `not_found_error` from the wire means this constant is stale.
 - To retune prompts: `summarize._build_diligent_prompt`,
   `summarize._build_pdf_meeting_prompt`, and `general._build_prompt`. The
   Spanish prompts are `translate._build_prompt` and `_build_page_prompt`, and

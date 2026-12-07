@@ -8,7 +8,7 @@ on" digest.
 ## Cost discipline
 
 - Every `ccs sync` on a fresh manifest costs real money. A busy month with
-  ~15 new meetings is ~$1–$2 at Sonnet 4.5 rates; a full-year backfill across
+  ~15 new meetings is ~$1–$2 (measured at Sonnet 4.5 rates, before the move to 5.5); a full-year backfill across
   all five governments ran ~$25.
 - `ccs sync` also refreshes stored meetings (see "Refreshing stored meetings"),
   so a sync after a long gap can spend on meetings from months ago. Run
@@ -405,6 +405,14 @@ src/ccs/
   `general._build_prompt`. Change them there.
 - The Claude model is a single constant: `config.CLAUDE_MODEL`. To try a
   different model, change it there — don't scatter model choices per call site.
+- Every `messages.create` passes `thinking=config.NO_THINKING` and reads the
+  reply through `config.response_text()`. Sonnet 5.5 thinks by default, bills it
+  against `max_tokens` (sized for the answer alone, so `brief` came back empty
+  with `stop_reason=max_tokens`), and leads with a thinking block that breaks
+  `content[0].text`. `{"type": "disabled"}` is rejected on this model;
+  `between_tools` is the off switch. A new call site needs both.
+- Models are retired on a schedule: a 404 `not_found_error` naming the model
+  means `CLAUDE_MODEL` is stale (`claude-sonnet-4-5` retired 2026-11-30).
 
 ## Spanish edition
 
@@ -423,7 +431,7 @@ src/ccs/
   id saved to `data/translate_batch.json`; resume with `--batch-id`). Never run
   it unscoped on Wally — the weekly chain uses the plain path.
 - `ccs translate --dry-run` is free. A full backfill is ~$11 at Sonnet 4.5
-  rates, half that via the Batch API. Smoke-test with `--limit 1`.
+  rates (measured before the move to 5.5), half that via the Batch API. Smoke-test with `--limit 1`.
 - Static pages (`method`, `why`, `about`, `about/*`) are stored under
   `_i18n/es/pages/<path under website/>` and translated by the same command
   (`--pages` for just those and the issues; a scoped `--only`/`--since` run skips them). The
