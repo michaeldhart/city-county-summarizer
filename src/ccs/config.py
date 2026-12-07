@@ -28,6 +28,14 @@ HTTP_HEADERS = {
 
 CLAUDE_MODEL = "claude-sonnet-5-5"
 
+
+def response_text(message) -> str:
+    """The text of a Messages response. Sonnet 5.5 may lead with a thinking block."""
+    text = "".join(b.text for b in message.content if b.type == "text")
+    if not text:
+        raise RuntimeError(f"model returned no text (stop_reason={message.stop_reason})")
+    return text
+
 # Front-page assembly. The window and the count are the two knobs that decide how
 # much goes into Claude and how much fits on the page; widen or narrow either
 # rather than editing the ranking.

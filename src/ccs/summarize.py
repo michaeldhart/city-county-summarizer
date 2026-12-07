@@ -9,6 +9,7 @@ import anthropic
 from . import diligent, manifest, pdftext, resources, youtube
 from .config import (
     CLAUDE_MODEL,
+    response_text,
     MEETINGS_DIR,
     REPO_ROOT,
     Body,
@@ -345,4 +346,4 @@ def _call_claude(prompt: str) -> str:
         max_tokens=4000,
         messages=[{"role": "user", "content": prompt}],
     )
-    return resp.content[0].text
+    return response_text(resp)

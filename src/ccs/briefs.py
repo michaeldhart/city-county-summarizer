@@ -24,6 +24,7 @@ from . import manifest
 from .config import (
     BRIEF_MAX_PER_MEETING,
     CLAUDE_MODEL,
+    response_text,
     MEETINGS_DIR,
     REPO_ROOT,
     jurisdiction_for,
@@ -303,4 +304,4 @@ def _call_claude(prompt: str) -> str:
         max_tokens=1500,
         messages=[{"role": "user", "content": prompt}],
     )
-    return resp.content[0].text
+    return response_text(resp)

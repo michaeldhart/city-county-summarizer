@@ -24,6 +24,7 @@ from .config import (
     ABOUT_PAGE_FOR,
     BODIES_BY_ID,
     CLAUDE_MODEL,
+    response_text,
     DOCS_DIR,
     HTTP_HEADERS,
     JURISDICTIONS_BY_ID,
@@ -502,4 +503,4 @@ def _call_claude(prompt: str) -> str:
         messages=[{"role": "user", "content": prompt}],
     )
     print(f"  usage: input={resp.usage.input_tokens} output={resp.usage.output_tokens}")
-    return resp.content[0].text
+    return response_text(resp)

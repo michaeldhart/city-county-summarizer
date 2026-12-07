@@ -23,7 +23,7 @@ from pathlib import Path
 import anthropic
 import yaml
 
-from .config import CLAUDE_MODEL, DOCS_DIR, REPO_ROOT, load_env
+from .config import CLAUDE_MODEL, DOCS_DIR, REPO_ROOT, load_env, response_text
 
 WEBSITE_DIR = REPO_ROOT / "website"
 MEETINGS_DIR = WEBSITE_DIR / "_meetings"
@@ -375,7 +375,7 @@ def run_batch(srcs: list, batch_id: str | None = None, log=print) -> tuple:
             continue
         raw = None
         if entry.result.type == "succeeded" and entry.result.message.stop_reason != "max_tokens":
-            raw = entry.result.message.content[0].text
+            raw = response_text(entry.result.message)
         try:
             translate_item(src, first_raw=raw)
         except TranslationError as e:
@@ -545,4 +545,4 @@ def _call_claude(prompt: str) -> str:
     )
     if resp.stop_reason == "max_tokens":
         raise TranslationError("reply hit the token limit")
-    return resp.content[0].text
+    return response_text(resp)

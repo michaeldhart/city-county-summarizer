@@ -28,6 +28,7 @@ import yaml
 from . import briefs, manifest, sitegen
 from .config import (
     CLAUDE_MODEL,
+    response_text,
     DOCS_DIR,
     FRONT_PAGE_BRIEFS,
     FRONT_PAGE_VOLUME,
@@ -382,7 +383,7 @@ Return ONLY a JSON array of every id above, in your chosen order. No prose.
         max_tokens=2000,
         messages=[{"role": "user", "content": prompt}],
     )
-    text = resp.content[0].text.strip()
+    text = response_text(resp).strip()
     fence = re.match(r"^```(?:json)?\s*(.*?)\s*```$", text, re.S)
     if fence:
         text = fence.group(1)
